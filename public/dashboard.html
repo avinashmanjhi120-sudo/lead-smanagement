@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadFlow | Lead Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">L</span
+        ><span>LeadFlow<small>MANAGEMENT SUITE</small></span>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav-item" href="#leads">♙ <span>All Leads</span></a>
+      
+<div class="sidebar-bottom">
+    <div class="avatar">AM</div>
+
+    <div>
+        Avinash Manjhi
+        <small>Administrator</small>
+    </div>
+
+    <button id="logoutBtn" class="secondary">
+        Logout
+    </button>
+</div>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <span class="today" id="today"></span
+          ><button class="primary" id="addLeadTop">＋ Add New Lead</button>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow light">LEAD MANAGEMENT OVERVIEW</p>
+          <h2>Good work starts with<br />great relationships.</h2>
+          <p>Track prospects, manage follow-ups and grow your pipeline.</p>
+        </div>
+        <div class="welcome-art">
+          ↗<span>LEAD<br />GROWTH</span>
+        </div>
+      </section>
+
+      <section class="stats-grid" id="stats">
+        <article class="stat-card">
+          <div class="stat-head">
+            <span>Total Leads</span><b class="stat-icon blue">♙</b>
+          </div>
+          <strong id="total">—</strong><small>All captured prospects</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head">
+            <span>New Leads</span><b class="stat-icon purple">✦</b>
+          </div>
+          <strong id="newLeads">—</strong><small>Awaiting first contact</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head">
+            <span>Converted</span><b class="stat-icon green">✓</b>
+          </div>
+          <strong id="converted">—</strong><small>Successful conversions</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head">
+            <span>Follow-ups Today</span><b class="stat-icon orange">◷</b>
+          </div>
+          <strong id="followupsToday">—</strong
+          ><small>Due for a follow-up</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-title">
+            <div>
+              <h3>Lead Pipeline</h3>
+              <p>Current lead status breakdown</p>
+            </div>
+            <span class="pill">LIVE DATA</span>
+          </div>
+          <div class="pipeline" id="pipeline"></div>
+          <div class="conversion">
+            <div>
+              <small>CONVERSION RATE</small
+              ><strong id="conversionRate">0%</strong>
+            </div>
+            <div class="conversion-track"><span id="conversionBar"></span></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">
+            <div>
+              <h3>Quick Summary</h3>
+              <p>Lead activity at a glance</p>
+            </div>
+          </div>
+          <div class="summary-row">
+            <span><i class="dot purple-dot"></i>Contacted</span
+            ><b id="contacted">—</b>
+          </div>
+          <div class="summary-row">
+            <span><i class="dot yellow-dot"></i>Interested</span
+            ><b id="interested">—</b>
+          </div>
+          <div class="summary-row">
+            <span><i class="dot red-dot"></i>Lost</span><b id="lost">—</b>
+          </div>
+          <button class="secondary full" id="viewLeads">
+            View all leads →
+          </button>
+        </article>
+      </section>
+
+      <section class="panel leads-panel" id="leads">
+        <div class="panel-title leads-heading">
+          <div>
+            <h3>Recent Leads</h3>
+            <p>Manage and monitor your customer enquiries</p>
+          </div>
+          <button class="primary" id="addLead">＋ Add Lead</button>
+        </div>
+        <div class="filters">
+          <div class="toolbar">
+            <div class="filters">
+              <input
+                id="search"
+                placeholder="Search name, mobile, company or city..."
+              />
+              <select id="statusFilter">
+                <option value="">All statuses</option>
+                <option>New</option>
+                <option>Contacted</option>
+                <option>Interested</option>
+                <option>Converted</option>
+                <option>Lost</option>
+              </select>
+            </div>
+
+            <div class="import-export">
+              <button class="secondary" id="importBtn">↑ Import CSV</button>
+              <input
+                type="file"
+                id="importFile"
+                accept=".csv,text/csv"
+                hidden
+              />
+              <button class="secondary" id="exportBtn">↓ Export CSV</button>
+            </div>
+          </div>
+
+          <input
+            id="search"
+            placeholder="Search name, mobile, company or city..."
+          /><select id="statusFilter">
+            <option value="">All statuses</option>
+            <option>New</option>
+            <option>Contacted</option>
+            <option>Interested</option>
+            <option>Converted</option>
+            <option>Lost</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>CUSTOMER</th>
+                <th>CONTACT</th>
+                <th>SOURCE</th>
+                <th>INTEREST</th>
+                <th>STATUS</th>
+                <th>FOLLOW-UP</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="leadRows">
+              <tr>
+                <td colspan="7" class="empty">Loading leads...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note" id="tableNote"></p>
+      </section>
+      <footer>LeadFlow · Portfolio Project by Avinash Manjhi</footer>
+    </main>
+
+    <dialog id="leadDialog">
+      <form id="leadForm">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">LEAD DETAILS</p>
+            <h2 id="dialogTitle">Add New Lead</h2>
+          </div>
+          <button type="button" class="close" id="closeDialog">×</button>
+        </div>
+        <input type="hidden" id="leadId" />
+        <div class="form-grid">
+          <label
+            >Customer Name *<input
+              id="customer_name"
+              required
+              placeholder="Enter full name"
+          /></label>
+          <label
+            >Mobile Number *<input
+              id="mobile"
+              required
+              placeholder="10-digit mobile number"
+          /></label>
+          <label
+            >Email Address<input
+              id="email"
+              type="email"
+              placeholder="name@example.com"
+          /></label>
+          <label
+            >Company Name<input id="company" placeholder="Company / business"
+          /></label>
+          <label>City<input id="city" placeholder="City" /></label>
+          <label
+            >Lead Source<select id="source">
+              <option>Website</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>Referral</option>
+              <option>Google Ads</option>
+              <option>Walk-in</option>
+              <option>Other</option>
+            </select></label
+          >
+          <label
+            >Interested Product<input
+              id="interested_product"
+              placeholder="Product or service"
+          /></label>
+          <label
+            >Lead Status<select id="status">
+              <option>New</option>
+              <option>Contacted</option>
+              <option>Interested</option>
+              <option>Converted</option>
+              <option>Lost</option>
+            </select></label
+          >
+          <label
+            >Assigned To<input id="assigned_to" placeholder="Sales executive"
+          /></label>
+          <label>Follow-up Date<input id="follow_up_date" type="date" /></label>
+          <label class="wide"
+            >Remarks<textarea
+              id="remarks"
+              rows="3"
+              placeholder="Add notes about this lead..."
+            ></textarea>
+          </label>
+        </div>
+        <p class="form-error" id="formError"></p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary" id="cancelDialog">
+            Cancel</button
+          ><button class="primary" type="submit">Save Lead</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
